@@ -1,0 +1,730 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+} 
+ 
+:root { 
+    --primary-color: #4a6fa5; 
+    --secondary-color: #166088; 
+     --accent-color: #4fc3a1; 
+    --light-color: #f8f9fa; 
+    --dark-color: #343a40; 
+     --success-color: #28a745; 
+    --warning-color: #ffc107; 
+    --danger-color: #dc3545; 
+    --gray-color: #6c757d; 
+    --border-radius: 8px; 
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+    --transition: all 0.3s ease; 
+} 
+ 
+body { 
+    background-color: #f5f7fa; 
+    color: var(--dark-color); 
+    line-height: 1.6; 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+} 
+ 
+.container { 
+    width: 100%; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+   padding: 0 20px; 
+} 
+ 
+.header { 
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); 
+    color: white; 
+    padding: 30px 0; 
+    text-align: center; 
+    margin-bottom: 30px; 
+    box-shadow: var(--box-shadow); 
+} 
+ 
+.header h1 { 
+    font-size: 2.5rem; 
+    margin-bottom: 10px; 
+} 
+ 
+.header h1 i { 
+    margin-right: 15px; 
+    color: #ffd700; 
+} 
+ 
+.subtitle { 
+    font-size: 1.1rem; 
+    opacity: 0.9; 
+} 
+ 
+.main-content { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 30px; 
+    margin-bottom: 40px; 
+    flex: 1; 
+} 
+ 
+.sidebar { 
+    flex: 1; 
+    min-width: 300px; 
+    background: white; 
+    padding: 25px; 
+    border-radius: var(--border-radius); 
+    box-shadow: var(--box-shadow); 
+} 
+ 
+.sidebar h2 { 
+    color: var(--secondary-color); 
+    margin-bottom: 25px; 
+    padding-bottom: 15px; 
+    border-bottom: 2px solid #eee; 
+    display: flex; 
+    align-items: center; 
+} 
+ 
+.sidebar h2 i { 
+    margin-right: 10px; 
+    color: var(--accent-color); 
+} 
+ 
+.form-group { 
+    margin-bottom: 20px; 
+} 
+ 
+.form-group label { 
+    display: block; 
+    margin-bottom: 8px; 
+    font-weight: 600; 
+    color: var(--dark-color); 
+    display: flex; 
+    align-items: center; 
+} 
+ 
+.form-group label i { 
+    margin-right: 8px; 
+    width: 20px; 
+    color: var(--primary-color); 
+} 
+ 
+.form-group input[type="text"], 
+.form-group input[type="number"] { 
+    width: 100%; 
+    padding: 12px 15px; 
+    border: 2px solid #e1e5eb; 
+    border-radius: var(--border-radius); 
+    font-size: 1rem; 
+    transition: var(--transition); 
+} 
+ 
+.form-group input:focus { 
+    outline: none; 
+    border-color: var(--primary-color); 
+    box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2); 
+} 
+ 
+.form-group small { 
+    display: block; 
+    margin-top: 5px; 
+    color: var(--gray-color); 
+    font-size: 0.85rem; 
+} 
+ 
+.genre-tags { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 8px; 
+    margin-bottom: 10px; 
+} 
+ 
+.genre-tag { 
+    background-color: #e9ecef; 
+    padding: 6px 12px; 
+    border-radius: 20px; 
+    font-size: 0.9rem; 
+    cursor: pointer; 
+    transition: var(--transition); 
+    border: 1px solid transparent; 
+} 
+ 
+.genre-tag:hover { 
+    background-color: #d0d7e0; 
+} 
+ 
+.genre-tag.active { 
+    background-color: var(--primary-color); 
+    color: white; 
+    border-color: var(--primary-color); 
+} 
+ 
+.radio-group { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 12px; 
+} 
+ 
+.radio-label { 
+    display: flex; 
+    align-items: center; 
+    cursor: pointer; 
+    padding: 8px 0; 
+} 
+ 
+.radio-label input { 
+    display: none; 
+} 
+ 
+.radio-custom { 
+    width: 20px; 
+    height: 20px; 
+    border: 2px solid var(--gray-color); 
+    border-radius: 50%; 
+    margin-right: 10px; 
+    position: relative; 
+    transition: var(--transition); 
+} 
+ 
+.radio-label input:checked + .radio-custom { 
+    border-color: var(--primary-color); 
+    background-color: var(--primary-color); 
+} 
+ 
+.radio-label input:checked + .radio-custom::after { 
+    content: ''; 
+    position: absolute; 
+    width: 10px; 
+    height: 10px; 
+    background: white; 
+    border-radius: 50%; 
+    top: 50%; 
+    left: 50%; 
+    transform: translate(-50%, -50%); 
+} 
+ 
+.rating-stars { 
+    display: flex; 
+    gap: 5px; 
+    margin-bottom: 10px; 
+} 
+ 
+.star { 
+    font-size: 1.8rem; 
+    color: #ddd; 
+    cursor: pointer; 
+    transition: var(--transition); 
+} 
+ 
+.star:hover, 
+.star.active { 
+    color: #ffc107; 
+    transform: scale(1.1); 
+} 
+ 
+.btn { 
+    padding: 12px 24px; 
+    border: none; 
+    border-radius: var(--border-radius); 
+    font-size: 1rem; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: var(--transition); 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 8px; 
+} 
+ 
+.btn-primary { 
+    background-color: var(--primary-color); 
+    color: white; 
+    width: 100%; 
+    margin-bottom: 10px; 
+} 
+ 
+.btn-primary:hover { 
+    background-color: var(--secondary-color); 
+    transform: translateY(-2px); 
+} 
+ 
+.btn-secondary { 
+    background-color: #e9ecef; 
+    color: var(--dark-color); 
+    width: 100%; 
+} 
+ 
+.btn-secondary:hover { 
+    background-color: #d0d7e0; 
+} 
+ 
+.book-list-section { 
+    flex: 2; 
+    min-width: 300px; 
+} 
+ 
+.section-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    flex-wrap: wrap; 
+    margin-bottom: 25px; 
+    gap: 15px; 
+} 
+ 
+.section-header h2 { 
+    color: var(--secondary-color); 
+    display: flex; 
+    align-items: center; 
+} 
+ 
+.section-header h2 i { 
+    margin-right: 10px; 
+    color: var(--accent-color); 
+} 
+ 
+.filters { 
+    display: flex; 
+    gap: 15px; 
+    flex-wrap: wrap; 
+} 
+ 
+.filter-select { 
+    padding: 10px 15px; 
+    border: 2px solid #e1e5eb; 
+    border-radius: var(--border-radius); 
+    background-color: white; 
+    font-size: 1rem; 
+    color: var(--dark-color); 
+    cursor: pointer; 
+    min-width: 180px; 
+} 
+ 
+/* Состояние выпадающего списка при фокусе */ 
+.filter-select:focus { 
+    /* Убираем стандартную обводку браузера */ 
+    outline: none; 
+    /* Меняем цвет границы на основной */ 
+    border-color: var(--primary-color); 
+} 
+ 
+/* Контейнер для поля поиска */ 
+.search-box { 
+    /* Относительное позиционирование для абсолютного позиционирования иконки */ 
+    position: relative; 
+    /* Минимальная ширина 250px */ 
+    min-width: 250px; 
+} 
+ 
+/* Иконка поиска внутри поля */ 
+.search-box i { 
+    /* Абсолютное позиционирование относительно .search-box */ 
+    position: absolute; 
+    /* 15px от левого края */ 
+    left: 15px; 
+    /* 50% от верха */ 
+    top: 50%; 
+    /* Сдвигаем на половину высоты для вертикального центрирования */ 
+    transform: translateY(-50%); 
+    /* Серый цвет иконки */ 
+    color: var(--gray-color); 
+} 
+ 
+/* Поле ввода для поиска */ 
+.search-box input { 
+    /* Ширина 100% родительского элемента */ 
+    width: 100%; 
+    /* Внутренние отступы с учетом иконки слева */ 
+    padding: 10px 15px 10px 45px; 
+    /* Граница 2px серого цвета */ 
+    border: 2px solid #e1e5eb; 
+    /* Скругленные углы */ 
+    border-radius: var(--border-radius); 
+    /* Размер шрифта 1rem (16px) */ 
+    font-size: 1rem; 
+} 
+ 
+/* Контейнер для списка книг */ 
+.book-list { 
+    /* CSS Grid для создания сетки карточек */ 
+    display: grid; 
+    /* Автоматическое создание колонок */ 
+    /* repeat(auto-fill, ...) - заполняет доступное пространство */ 
+    /* minmax(280px, 1fr) - минимальная ширина 280px, максимальная - равная доля 
+пространства */ 
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    /* Расстояние между карточками 20px */ 
+    gap: 20px; 
+    /* Отступ снизу 30px */ 
+    margin-bottom: 30px; 
+} 
+ 
+/* Карточка книги */ 
+.book-card { 
+    /* Белый фон */ 
+    background: white; 
+    /* Скругленные углы */ 
+    border-radius: var(--border-radius); 
+    /* Внутренние отступы 20px со всех сторон */ 
+    padding: 20px; 
+    /* Тень */ 
+    box-shadow: var(--box-shadow); 
+    /* Плавный переход для анимаций */ 
+    transition: var(--transition); 
+    /* Относительное позиционирование (если понадобится) */ 
+    position: relative; 
+    /* Левая граница 5px основного цвета */ 
+    border-left: 5px solid var(--primary-color); 
+} 
+ 
+/* Состояние карточки при наведении курсора */ 
+.book-card:hover { 
+    /* Поднимаем карточку на 5px */ 
+    transform: translateY(-5px); 
+    /* Увеличиваем тень */ 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); 
+} 
+ 
+/* Модификатор для запланированных книг */ 
+.book-card.planned { 
+    /* Серая левая граница */ 
+    border-left-color: var(--gray-color); 
+} 
+ 
+/* Модификатор для читаемых сейчас книг */ 
+.book-card.reading { 
+    /* Желтая левая граница */ 
+    border-left-color: var(--warning-color); 
+} 
+ 
+/* Модификатор для прочитанных книг */ 
+.book-card.read { 
+    /* Зеленая левая граница */ 
+    border-left-color: var(--success-color); 
+} 
+ 
+/* Заголовок книги в карточке */ 
+.book-title { 
+    /* Размер шрифта 1.3rem (20.8px) */ 
+    font-size: 1.3rem; 
+    /* Жирный шрифт */ 
+    font-weight: 700; 
+    /* Отступ снизу 8px */ 
+    margin-bottom: 8px; 
+    /* Темный цвет текста */ 
+    color: var(--dark-color); 
+} 
+ 
+/* Автор книги в карточке */ 
+.book-author { 
+    /* Основной цвет текста */ 
+    color: var(--primary-color); 
+    /* Отступ снизу 10px */ 
+    margin-bottom: 10px; 
+    /* Жирный шрифт */ 
+    font-weight: 600; 
+    /* Flexbox для выравнивания иконки и текста */ 
+    display: flex; 
+    align-items: center; 
+} 
+ 
+/* Иконка автора */ 
+.book-author i { 
+    /* Отступ справа от иконки 8px */ 
+    margin-right: 8px; 
+} 
+ 
+/* Мета-информация о книге (год, количество жанров) */ 
+.book-meta { 
+    /* Flexbox для расположения элементов в ряд */ 
+    display: flex; 
+    /* Распределение пространства между элементами */ 
+    justify-content: space-between; 
+    /* Серый цвет текста */ 
+    color: var(--gray-color); 
+    /* Размер шрифта 0.9rem (14.4px) */ 
+    font-size: 0.9rem; 
+    /* Отступ снизу 15px */ 
+    margin-bottom: 15px; 
+    /* Внутренний отступ снизу 15px */ 
+    padding-bottom: 15px; 
+    /* Нижняя граница 1px серого цвета */ 
+    border-bottom: 1px solid #eee; 
+} 
+ 
+/* Контейнер для жанров книги */ 
+.book-genres { 
+    /* Flexbox контейнер */ 
+    display: flex; 
+    /* Перенос на новую строку при нехватке места */ 
+    flex-wrap: wrap; 
+    /* Расстояние между жанрами 5px */ 
+    gap: 5px; 
+    /* Отступ снизу 15px */ 
+    margin-bottom: 15px; 
+} 
+ 
+/* Отдельный жанр книги */ 
+.book-genre { 
+    /* Светло-серый фон */ 
+    background-color: #e9ecef; 
+    /* Внутренние отступы: 4px сверху/снизу, 10px слева/справа */ 
+    padding: 4px 10px; 
+    /* Скругленные углы 12px */ 
+    border-radius: 12px; 
+    /* Размер шрифта 0.8rem (12.8px) */ 
+    font-size: 0.8rem; 
+} 
+ 
+/* Статус книги */ 
+.book-status { 
+    /* Строчно-блочный элемент */ 
+    display: inline-block; 
+    /* Внутренние отступы: 4px сверху/снизу, 12px слева/справа */ 
+    padding: 4px 12px; 
+    /* Сильно скругленные углы (овал) */ 
+    border-radius: 20px; 
+    /* Размер шрифта 0.85rem (13.6px) */ 
+    font-size: 0.85rem; 
+    /* Жирный шрифт */ 
+    font-weight: 600; 
+    /* Отступ снизу 15px */ 
+    margin-bottom: 15px; 
+} 
+ 
+/* Модификатор для статуса "Запланирована" */ 
+.status-planned { 
+    /* Светло-серый фон */ 
+    background-color: #e9ecef; 
+    /* Серый цвет текста */ 
+    color: var(--gray-color); 
+} 
+ 
+/* Модификатор для статуса "Читаю сейчас" */ 
+.status-reading { 
+    /* Светло-желтый фон */ 
+    background-color: #fff3cd; 
+    /* Темно-желтый цвет текста */ 
+    color: #856404; 
+} 
+ 
+/* Модификатор для статуса "Прочитана" */ 
+.status-read { 
+    /* Светло-зеленый фон */ 
+    background-color: #d4edda; 
+    /* Темно-зеленый цвет текста */ 
+    color: #155724; 
+} 
+ 
+/* Рейтинг книги (звезды) */ 
+.book-rating { 
+    /* Желтый цвет звезд */ 
+    color: #ffc107; 
+    /* Размер шрифта 1.1rem (17.6px) */ 
+    font-size: 1.1rem; 
+    /* Отступ снизу 15px */ 
+    margin-bottom: 15px; 
+} 
+ 
+/* Контейнер для кнопок действий (редактировать, удалить) */ 
+.book-actions { 
+    /* Flexbox для расположения кнопок справа */ 
+    display: flex; 
+    justify-content: flex-end; 
+    /* Расстояние между кнопками 10px */ 
+    gap: 10px; 
+} 
+ 
+/* Кнопка-иконка (круглая) */ 
+.btn-icon { 
+    /* Ширина 36px */ 
+    width: 36px; 
+    /* Высота 36px */ 
+    height: 36px; 
+    /* Круглая форма */ 
+    border-radius: 50%; 
+    /* Flexbox для центрирования иконки */ 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    /* Курсор в виде руки при наведении */ 
+    cursor: pointer; 
+    /* Плавный переход для анимаций */ 
+    transition: var(--transition); 
+    /* Убираем стандартную границу */ 
+    border: none; 
+    /* Размер шрифта 1rem (16px) */ 
+    font-size: 1rem; 
+} 
+ 
+/* Кнопка редактирования */ 
+.btn-edit { 
+    /* Светло-голубой фон */ 
+    background-color: #e3f2fd; 
+    /* Основной цвет иконки */ 
+    color: var(--primary-color); 
+} 
+ 
+/* Состояние кнопки редактирования при наведении */ 
+.btn-edit:hover { 
+    /* Более темный голубой фон */ 
+    background-color: #bbdefb; 
+} 
+ 
+/* Кнопка удаления */ 
+.btn-delete { 
+    /* Светло-красный фон */ 
+    background-color: #fde8e8; 
+    /* Красный цвет иконки */ 
+    color: var(--danger-color); 
+} 
+ 
+/* Состояние кнопки удаления при наведении */ 
+.btn-delete:hover { 
+    /* Более темный красный фон */ 
+    background-color: #f8c6c6; 
+} 
+ 
+/* Состояние пустой библиотеки */ 
+.empty-state { 
+    /* Занимает все колонки в grid (от первой до последней) */ 
+    grid-column: 1 / -1; 
+    /* Выравнивание текста по центру */ 
+    text-align: center; 
+    /* Внутренние отступы: 60px сверху/снизу, 20px слева/справа */ 
+    padding: 60px 20px; 
+    /* Серый цвет текста */ 
+    color: var(--gray-color); 
+} 
+ 
+/* Иконка в состоянии пустой библиотеки */ 
+.empty-state i { 
+    /* Отступ снизу 20px */ 
+    margin-bottom: 20px; 
+    /* Очень светлый серый цвет */ 
+    color: #e1e5eb; 
+} 
+ 
+/* Заголовок в состоянии пустой библиотеки */ 
+.empty-state h3 { 
+    /* Отступ снизу 10px */ 
+    margin-bottom: 10px; 
+    /* Темный цвет текста */ 
+    color: var(--dark-color); 
+} 
+ 
+/* Блок статистики */ 
+.stats { 
+    /* Flexbox для расположения элементов в ряд */ 
+    display: flex; 
+    /* Равномерное распределение пространства между элементами */ 
+    justify-content: space-around; 
+    /* Белый фон */ 
+    background: white; 
+    /* Внутренние отступы 20px со всех сторон */ 
+    padding: 20px; 
+    /* Скругленные углы */ 
+    border-radius: var(--border-radius); 
+    /* Тень */ 
+    box-shadow: var(--box-shadow); 
+    /* Отступ сверху 20px */ 
+    margin-top: 20px; 
+} 
+ 
+/* Элемент статистики */ 
+.stat-item { 
+    /* Выравнивание текста по центру */ 
+    text-align: center; 
+} 
+ 
+/* Число в статистике */ 
+.stat-number { 
+    /* Блочный элемент */ 
+    display: block; 
+    /* Размер шрифта 2.5rem (40px) */ 
+    font-size: 2.5rem; 
+    /* Жирный шрифт */ 
+    font-weight: 700; 
+    /* Основной цвет */ 
+    color: var(--primary-color); 
+} 
+ 
+/* Текст в статистике */ 
+.stat-label { 
+    /* Серый цвет текста */ 
+    color: var(--gray-color); 
+    /* Размер шрифта 0.9rem (14.4px) */ 
+    font-size: 0.9rem; 
+} 
+ 
+/* Подвал сайта */ 
+.footer { 
+    /* Темный фон */ 
+    background-color: var(--dark-color); 
+    /* Белый цвет текста */ 
+    color: white; 
+    /* Выравнивание текста по центру */ 
+    text-align: center; 
+    /* Внутренние отступы: 25px сверху/снизу, 0 слева/справа */ 
+    padding: 25px 0; 
+    /* Автоматический отступ сверху (прижимает подвал к низу) */ 
+    margin-top: auto; 
+} 
+ 
+/* Дополнительная информация в подвале */ 
+.footer-note { 
+    /* Светло-серый цвет текста */ 
+    color: #adb5bd; 
+    /* Размер шрифта 0.9rem (14.4px) */ 
+    font-size: 0.9rem; 
+    /* Отступ сверху 5px */ 
+    margin-top: 5px; 
+} 
+ 
+/* Медиа-запрос для адаптивности на экранах меньше 768px */ 
+/* @media - условное правило для разных размеров экрана */ 
+@media (max-width: 768px) { 
+    /* На маленьких экранах меняем направление main-content */ 
+    .main-content { 
+        /* Вертикальное направление (колонки друг под другом) */ 
+        flex-direction: column; 
+    } 
+     
+    /* На маленьких экранах меняем расположение заголовка и фильтров */ 
+    .section-header { 
+        /* Вертикальное направление */ 
+        flex-direction: column; 
+        /* Выравнивание по левому краю */ 
+        align-items: flex-start; 
+    } 
+     
+    /* На маленьких экранах фильтры занимают всю ширину */ 
+    .filters { 
+        width: 100%; 
+    } 
+     
+    /* На маленьких экранах выпадающий список и поиск занимают всю ширину */ 
+    .filter-select, .search-box { 
+        width: 100%; 
+    } 
+     
+    /* На маленьких экранах одна колонка в списке книг */ 
+    .book-list { 
+        /* Одна колонка на всю ширину */ 
+        grid-template-columns: 1fr; 
+    } 
+     
+    /* На маленьких экранах уменьшаем заголовок */ 
+    .header h1 { 
+        font-size: 2rem; 
+    } 
+     
+    /* На маленьких экранах статистика в колонку */ 
+    .stats { 
+        /* Вертикальное направление */ 
+        flex-direction: column; 
+        /* Расстояние между элементами 20px */ 
+        gap: 20px; 
+    } 
+}
